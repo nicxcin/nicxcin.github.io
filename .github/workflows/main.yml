@@ -1,14 +1,10 @@
-name: Page Built
-
-on:
-  page_build:
+on: [push]
 jobs:
-  deploy:
+  run-python:
     runs-on: ubuntu-latest
     steps:
-      - name: Notify Local Computer
-        if: always()
-        run: |
-          curl -X POST https://xml-isbn-composite-avi.trycloudflare.com \
-            -H "Content-Type: application/json" \
-            -d '{"status": "${{ job.status }}", "repo": "${{ github.repository }}"}'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python update_version.py
